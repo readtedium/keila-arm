@@ -24,7 +24,7 @@ jobs:
           repository: pentacent/keila
           ref: ${{ steps.version.outputs.version }}
           path: keila
-      # Diagnostics: make rebar3 name each file as it compiles
+      # Verbose compile, so a stall shows where. The first run without it hung on "Compiling quic" (cause unknown); the next, with it, passed.
       - run: sed -i '/^ENV MIX_ENV=prod/a ENV DEBUG=1' keila/ops/Dockerfile && grep -n '^ENV' keila/ops/Dockerfile
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
